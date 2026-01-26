@@ -1,0 +1,241 @@
+
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+
+$bg-dark: #0b0f1a;
+$accent: #ff6b35;
+$accent-2: #00d4ff;
+$text-main: #ffffff;
+$text-muted: #b7c0d8;
+$card-bg: rgba(255, 255, 255, 0.06);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+.tc-wrapper {
+  background: $bg-dark;
+  color: $text-main;
+}
+
+/* HERO */
+.tc-hero {
+  min-height: 100vh;
+  background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee")
+    center/cover no-repeat;
+  position: relative;
+  padding: 40px;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 15, 26, 0.7),
+      rgba(11, 15, 26, 0.95)
+    );
+  }
+
+  * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.tc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .logo {
+    width: 6em;
+    height: 6rem;
+    border-radius: 50%;
+    background: $card-bg;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+}
+
+.hero-content {
+  max-width: 700px;
+  margin-top: 120px;
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+
+    span {
+      color: $accent;
+    }
+  }
+
+  p {
+    margin: 24px 0;
+    font-size: 1.1rem;
+    color: $text-muted;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+
+    input {
+      padding: 16px;
+      flex: 1;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 16px 24px;
+      background: $accent;
+      color: #000;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+  }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.7;
+}
+
+/* ABOUT */
+.tc-about {
+  padding: 100px 20px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 1.1rem;
+  }
+}
+
+/* FEATURES */
+.tc-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+
+  .feature-card {
+    background: $card-bg;
+    padding: 32px;
+    border-radius: 18px;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: translateY(-8px);
+    }
+
+    h3 {
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: $text-muted;
+    }
+  }
+}
+
+/* UPCOMING */
+.tc-upcoming {
+  padding: 80px 20px;
+  text-align: center;
+  .trip-cards {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  
+  /* Base card */
+  .trip-card {
+    width: 280px;
+    height: 170px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, $accent, $accent-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #000;
+    cursor: pointer;
+  
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ,
+      box-shadow 0.35s ease;
+    transform-origin: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* POP-UP ON HOVER */
+  .trip-card:hover {
+    transform: scale(1.15) translateY(-18px);
+    box-shadow: 0 35px 80px rgba(0, 0, 0, 0.55);
+    z-index: 10; // brings card above others
+  }
+  
+  
+      
+  }
+
+
+/* FOOTER */
+.tc-footer {
+  padding: 100px 20px;
+  text-align: center;
+  background: radial-gradient(circle at top, #141a2f, $bg-dark);
+
+  button {
+    margin-top: 20px;
+    padding: 16px 32px;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: none;
+    background: $accent;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .launch{
+    margin-bottom: 1rem;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+  .scroll-indicator{
+    bottom: 10px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+}
