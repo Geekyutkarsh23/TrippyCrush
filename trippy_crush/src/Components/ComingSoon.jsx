@@ -27,6 +27,10 @@ const ComingSoon = () => {
         setStatus("error");
       }
     };
+    const scrollToTop = () => {
+      window.scrollTo({ top: 10, behavior: "smooth" });
+    };
+    
   return (
     <div className="tc-wrapper">
       {/* HERO */}
@@ -110,7 +114,7 @@ const ComingSoon = () => {
       <section className="tc-footer">
         <h2 className="launch">We’re Launching Soon</h2>
         <p>Join the waitlist & travel first.</p>
-        <button >Notify Me</button>
+        <button onClick={scrollToTop}>Notify Me</button>
       </section>
     </div>
   );
