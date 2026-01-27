@@ -1,3 +1,2 @@
- base = "trippy_crush"
-  command = "npm run build"
-  publish = "build"
+  command = "cd trippy_crush && npm install && npm run build"
+  publish = "trippy_crush/build"
